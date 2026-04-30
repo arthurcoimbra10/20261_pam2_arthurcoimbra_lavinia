@@ -1,98 +1,76 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import React from "react";
+// Importamos o básico do react-native (essencial para não dar erro de 'não encontrado')
+import { ScrollView, StatusBar, StyleSheet, Text, View } from "react-native";
 
 export default function HomeScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    // SafeAreaView ou View para a cor de fundo não vazar
+    <View style={styles.background}>
+      <StatusBar barStyle="light-content" />
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      <ScrollView
+        // A "janela" por onde vemos o conteúdo
+        style={styles.background}
+        // O "recheio" que realmente rola
+        contentContainerStyle={styles.container}
+      >
+        <Text style={styles.titulo}>ETEC Adolpho Berezin</Text>
+
+        <View style={styles.card}>
+          <Text style={styles.subtitulo}>Desenvolvimento de Sistemas</Text>
+          <Text style={styles.descricao}>
+            Curso completo para desenvolvedores desktop, web e mobile
+          </Text>
+        </View>
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  background: {
+    flex: 1,
+    backgroundColor: "#F0F1F2", // Azul Marinho Profundo
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  container: {
+    // IMPORTANTE: flexGrow permite que o justifyContent funcione no ScrollView
+    flexGrow: 1,
+    padding: 30,
+    alignItems: "center",
+    justifyContent: "center", // Alinhamento Vertical Central
+    gap: 20,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  titulo: {
+    color: "#D90404", // Azul ciano brilhante (estilo Tech)
+    fontSize: 32,
+    fontWeight: "bold",
+    letterSpacing: 2,
+    marginBottom: 10,
+  },
+  card: {
+    backgroundColor: "rgba(255, 255, 255, 0.1)", // Branco transparente
+    padding: 20,
+    borderRadius: 15,
+    width: "100%",
+    alignItems: "center",
+    borderWidth: 1,
+    borderColor: "#A61414",
+  },
+  subtitulo: {
+    color: "#A63333",
+    fontSize: 20,
+    fontWeight: "600",
+  },
+  descricao: {
+    color: "#A63333",
+    textAlign: "center",
+    marginTop: 10,
+    lineHeight: 22,
+  },
+  textoFundo: {
+    color: "#555",
+    fontSize: 12,
+    marginTop: 20,
+    textTransform: "uppercase",
   },
 });
