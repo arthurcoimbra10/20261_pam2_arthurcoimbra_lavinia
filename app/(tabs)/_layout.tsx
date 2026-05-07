@@ -19,38 +19,39 @@ export default function TabLayout() {
       }}
     >
       <Tabs.Screen
-        name="index"
+        name="home"
         options={{
           title: "Home",
           tabBarIcon: ({ color }) => (
-            <MaterialIcons name="home" size={24} color="#007AFF" />
+            <MaterialIcons name="home" size={24} color="#595959" />
+          ),
+        }}
+      />
+
+      <Tabs.Screen
+        name="index"
+        options={{
+          title: "Primeiro",
+          tabBarIcon: ({ color }) => (
+            <MaterialIcons name="html" size={24} color="#595959" />
           ),
         }}
       />
       <Tabs.Screen
         name="perfil"
         options={{
-          title: "Perfil",
+          title: "Segundo",
           tabBarIcon: ({ color }) => (
-            <MaterialIcons name="person" size={24} color="#007AFF" />
+            <MaterialIcons name="css" size={24} color="#B2008C" />
           ),
         }}
       />
       <Tabs.Screen
         name="explore"
         options={{
-          title: "Menu",
+          title: "Terceiro",
           tabBarIcon: ({ color }) => (
-            <MaterialIcons name="menu" size={24} color="#007AFF" />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="terceiro"
-        options={{
-          title: "terceiro",
-          tabBarIcon: ({ color }) => (
-            <MaterialIcons name="looks-3" size={24} color="#007AFF" />
+            <MaterialIcons name="javascript" size={24} color="#D90404" />
           ),
         }}
       />

@@ -14,12 +14,12 @@ export default function HomeScreen() {
         // O "recheio" que realmente rola
         contentContainerStyle={styles.container}
       >
-        <Text style={styles.titulo}>ETEC Adolpho Berezin</Text>
+        <Text style={styles.titulo}>Desenvolvimento de Sistemas</Text>
 
         <View style={styles.card}>
-          <Text style={styles.subtitulo}>Desenvolvimento de Sistemas</Text>
+          <Text style={styles.subtitulo}>3MD2 The Gremlins</Text>
           <Text style={styles.descricao}>
-            Curso completo para desenvolvedores desktop, web e mobile
+            Tecnico em Desenvolvimento de Sistemas
           </Text>
         </View>
       </ScrollView>
@@ -30,7 +30,7 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   background: {
     flex: 1,
-    backgroundColor: "#001a33", // Azul Marinho Profundo
+    backgroundColor: "#F0F1F2", // Azul Marinho Profundo
   },
   container: {
     // IMPORTANTE: flexGrow permite que o justifyContent funcione no ScrollView
@@ -41,20 +41,20 @@ const styles = StyleSheet.create({
     gap: 20,
   },
   titulo: {
-    color: "#00d4ff", // Azul ciano brilhante (estilo Tech)
+    color: "#D90404", // Azul ciano brilhante (estilo Tech)
     fontSize: 32,
     fontWeight: "bold",
     letterSpacing: 2,
     marginBottom: 10,
   },
   card: {
-    backgroundColor: "rgba(255, 255, 255, 0.1)", // Branco transparente
+    backgroundColor: "#A61414", // Branco transparente
     padding: 20,
     borderRadius: 15,
     width: "100%",
     alignItems: "center",
     borderWidth: 1,
-    borderColor: "#00d4ff",
+    borderColor: "rgba(255, 255, 255, 0.1)",
   },
   subtitulo: {
     color: "#FFF",
