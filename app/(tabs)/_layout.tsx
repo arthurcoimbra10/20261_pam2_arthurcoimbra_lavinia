@@ -29,7 +29,7 @@ export default function TabLayout() {
       />
 
       <Tabs.Screen
-        name="index"
+        name="1md2"
         options={{
           title: "Primeiro",
           tabBarIcon: ({ color }) => (
@@ -38,7 +38,7 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="perfil"
+        name="2md2"
         options={{
           title: "Segundo",
           tabBarIcon: ({ color }) => (
@@ -47,7 +47,7 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="3md2"
         options={{
           title: "Terceiro",
           tabBarIcon: ({ color }) => (

@@ -17,8 +17,35 @@ export default function HomeScreen() {
         <Text style={styles.titulo}>Desenvolvimento de Sistemas</Text>
 
         <View style={styles.card}>
-          <Text style={styles.subtitulo}>2MD2 Real Desunidos</Text>
+          <Text style={styles.subtitulo}>2MD2</Text>
           <Text style={styles.descricao}>Programador de Computador</Text>
+        </View>
+
+        <View style={styles.fichaTecnica}>
+          <View style={styles.fichaLinha}>
+            <Text style={styles.fichaLabel}>Carga Horária Total:</Text>
+            <Text style={styles.fichaValor}>1.200h</Text>
+          </View>
+
+          <View style={styles.fichaLinha}>
+            <Text style={styles.fichaLabel}>Parte Técnica:</Text>
+            <Text style={styles.fichaValor}>800h</Text>
+          </View>
+
+          <View style={styles.fichaLinha}>
+            <Text style={styles.fichaLabel}>Base Comum:</Text>
+            <Text style={styles.fichaValor}>400h</Text>
+          </View>
+
+          <View style={styles.fichaLinha}>
+            <Text style={styles.fichaLabel}>Período:</Text>
+            <Text style={styles.fichaValor}>Vespertino</Text>
+          </View>
+
+          <View style={styles.fichaLinhaSemBorda}>
+            <Text style={styles.fichaLabel}>Horário:</Text>
+            <Text style={styles.fichaValor}>Seg a Sex das 13:30 às 18:50</Text>
+          </View>
         </View>
       </ScrollView>
     </View>
@@ -45,6 +72,49 @@ const styles = StyleSheet.create({
     letterSpacing: 2,
     marginBottom: 10,
   },
+
+  fichaTecnica: {
+    backgroundColor: "#C001AD",
+    width: "100%",
+    borderRadius: 12,
+    padding: 15,
+    borderWidth: 1,
+    borderColor: "rgba(255, 255, 255, 0.3)",
+  },
+
+  fichaLinha: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingVertical: 8,
+    borderBottomWidth: 1,
+    borderBottomColor: "rgba(255, 255, 255, 0.1)",
+  },
+
+  fichaLinhaSemBorda: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingVertical: 8,
+  },
+
+  fichaLabel: {
+    color: "#ffffff",
+    fontWeight: "bold",
+    fontSize: 14,
+  },
+
+  fichaValor: {
+    color: "#FFF",
+    fontSize: 14,
+    textAlign: "right",
+    flex: 1,
+    marginLeft: 10,
+  },
+
+  tabelaContainer: {
+    width: "100%",
+    marginBottom: 10,
+  },
+
   card: {
     backgroundColor: "#C001AD", // Branco transparente
     padding: 20,
